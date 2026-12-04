@@ -184,7 +184,10 @@ router.patch('/approve', async (req, res) => {
         [inventoryId]
       )
 
+      console.log('Inventory Response: ', inventoryResponse, 'Inventory ID: ', inventoryId)
+
       const inventoryData = DataModeling(inventoryResponse, 'pi_')
+      console.log('Inventory Data: ', inventoryData[0].quantity)
       const currentQUantity = inventoryData[0].quantity
       const newQuantity = parseInt(currentQUantity) + parseInt(quantity)
 
@@ -199,7 +202,6 @@ router.patch('/approve', async (req, res) => {
           inventoryId,
           adjustmentId,
           'ADJUSTMENT',
-
           newQuantity,
         ],
       }
@@ -280,7 +282,7 @@ router.get('/download/template/:category', async (req, res) => {
     worksheet.columns = [
       { header: 'productid', key: 'productid', width: 20 },
       { header: 'description', key: 'description', width: 40 },
-      { header: 'quantity', key: 'quantity', width: 15},
+      { header: 'quantity', key: 'quantity', width: 15 },
     ]
 
     // Example data to insert - replace with your actual data

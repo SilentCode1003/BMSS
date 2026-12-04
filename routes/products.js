@@ -630,13 +630,13 @@ router.post('/bulk-upload', async (req, res) => {
 
       // Data extraction from excel and preparing queries for insertion
       for (let i = 0; i < raw_data.length; i++) {
-        const { product_name, category_id, product_price, product_sku, product_cost } = raw_data[i]
+        const { product_name, category_id, product_price, product_sku, product_cost, weight } = raw_data[i]
         // console.log(product_name, category_id, product_price, product_sku, product_cost)
 
         let dataproductprice = []
         let datacategory = []
         let data = []
-        let description = product_name
+        let description = `${product_name} (${weight})`
         let price = product_price
         let productimage = ''
         let barcode = product_sku
@@ -655,13 +655,27 @@ router.post('/bulk-upload', async (req, res) => {
 
         // Check if product already exists
         console.log(`Product Checking: ${description}, ${category}`)
-        let sql_check = `select * from master_product where mp_description=? and mp_category= ?`
-        let product_check_exist = await Check(sql_check, [description, category])
+        let sql_master_category_check = await Query(
+          `select mc_categorycode from master_category where mc_categoryname = ? OR mc_categorycode = ?`,
+          [category, category],
+          'mp_');
+
+        console.log(`Category Check Result: ${sql_master_category_check}`)
+        const { mc_categorycode } = sql_master_category_check[0];
+        console.log(`Category Check: ${mc_categorycode}`, sql_master_category_check);
+
+        if (!mc_categorycode) {
+          console.log(`Category does not exist: ${category}`)
+          continue
+        }
+
+        let sql_check = `select * from master_product where mp_description = ? and mp_category = ?`
+        let product_check_exist = await Check(sql_check, [description, mc_categorycode])
 
         console.log(`Product Check: ${product_check_exist}`)
 
         if (product_check_exist) {
-          console.log(`Product already exists: ${description}, ${category}`)
+          console.log(`Product already exists: ${description}, ${mc_categorycode}`)
           continue
         } else {
           let insert_master_product_sql = helper.InsertStatementTransCommit(
@@ -673,7 +687,7 @@ router.post('/bulk-upload', async (req, res) => {
           let insert_master_product = await Query(insert_master_product_sql, [
             description,
             price,
-            category,
+            mc_categorycode,
             barcode,
             productimage,
             status,
@@ -687,7 +701,7 @@ router.post('/bulk-upload', async (req, res) => {
 
           // Insert product inventory for each branch
           branchid.forEach(async (branchId) => {
-            let inventoryid = productid + branchId
+            let inventoryid = `${productid}${branchId}`
             let check_inventory = `SELECT * FROM product_inventory WHERE pi_productid= ? AND pi_branchid= ?`
 
             let inventory_check_exist = await Check(check_inventory, [productid, branchId])
@@ -695,7 +709,7 @@ router.post('/bulk-upload', async (req, res) => {
               console.log(`Product Exists: ${productid} and branchid: ${branchId}`)
               return
             } else {
-              let productinventory = [inventoryid, productid, branchId, quantity, category]
+              let productinventory = [inventoryid, productid, branchId, quantity, mc_categorycode]
               let insert_product_inventory_sql = helper.InsertStatementTransCommit(
                 Product.product_inventory.tablename,
                 Product.product_inventory.prefix,
@@ -732,7 +746,7 @@ router.post('/bulk-upload', async (req, res) => {
             barcode,
             productimage,
             price,
-            category,
+            mc_categorycode,
             previousprice,
             pricechange,
             pricechangedate,
