@@ -298,6 +298,7 @@ router.post('/save', verifyJWT, (req, res) => {
               )
               let productResult = await CheckExist(select_product)
               const { package_productid } = productResult[0]
+              console.log(package_productid);
 
               const package_productid_inventory_id = `${package_productid}${branchid}`
 
