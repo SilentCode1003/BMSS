@@ -178,7 +178,7 @@ router.put('/edit', (req, res) => {
 
 router.post('/getactive', verifyJWT, (req, res) => {
   try {
-    let status = req.body.status
+    const { status, branch } = req.body;
 
     let sql = `select * from package where p_status = '${status}'`
     let package = []
@@ -192,6 +192,8 @@ router.post('/getactive', verifyJWT, (req, res) => {
 
         for (var item of JSON.parse(details)) {
           const { productname, branchid, price, quantity } = item
+          let selected_brnch = branch ? branch : branchid
+
           let select_product = helper.SelectStatement(
             `select * from master_product where mp_description=?`,
             [productname]
@@ -203,7 +205,7 @@ router.post('/getactive', verifyJWT, (req, res) => {
 
           let check_statement = helper.SelectStatement(
             `select pi_quantity as count from product_inventory where pi_productid=? and pi_branchid=?`,
-            [productid, branchid]
+            [productid, selected_brnch]
           )
           let checkResult = await Select(check_statement)
           const { count } = checkResult[0]
