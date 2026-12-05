@@ -3041,7 +3041,7 @@ function getInventory(branch, productid) {
       [branch, productid, productid],
     )
 
-    // console.log(sql)
+    console.log(sql)
 
     mysql.SelectResult(sql, (err, result) => {
       if (err) {
