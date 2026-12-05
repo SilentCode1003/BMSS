@@ -196,7 +196,6 @@ router.post('/save', verifyJWT, (req, res) => {
       discountdetail,
     } = req.body
     const status = paymenttype !== "DEPOSITSLIP" ? dictionary.GetValue(dictionary.SLD()) : dictionary.GetValue(dictionary.PND())
-    console.log(req.body)
 
     let loglevel = dictionary.INF()
     let source = dictionary.SALES()
@@ -250,7 +249,7 @@ router.post('/save', verifyJWT, (req, res) => {
             [name, id],
           )
           const product_details = await CheckExist(product_sql)
-          const productid = product_details[0].productid
+           const productid = product_details[0].productid
 
           queries.push({
             sql: `INSERT INTO sales_item(si_detail_id, si_date,si_item,si_price,si_quantity,si_total) VALUES (?,?,?,?,?,?)`,
@@ -260,9 +259,9 @@ router.post('/save', verifyJWT, (req, res) => {
       }
       else {
         for (const detail of detail_description) {
-          const { id, name, price, quantity} = detail
+          const { id, name, price, quantity } = detail
 
-          console.log(id, name, price, quantity, name.includes('Discount'), name.includes('Srv'), name.includes('Pckg'))
+          //console.log(id, name, price, quantity)
 
           const dprice = parseFloat(price)
           const dquantity = parseFloat(quantity)
@@ -277,14 +276,7 @@ router.post('/save', verifyJWT, (req, res) => {
           }
 
           if (name.includes('Pckg')) {
-            let package_id = id;
-            if (id.includes('spkg-')) {
-              package_id = id.split('-')[2]
-            }
-
-            console.log(`Processing Package: ${package_id}`)
-
-            let select_package = SelectStatement(`SELECT * FROM package where p_id = ?`, [package_id])
+            let select_package = SelectStatement(`SELECT * FROM package where p_id = ?`, [id])
             let packageResult = await CheckExist(select_package)
             let packages = DataModeling(packageResult, 'p_')
 
