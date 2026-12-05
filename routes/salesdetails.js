@@ -262,7 +262,7 @@ router.post('/save', verifyJWT, (req, res) => {
         for (const detail of detail_description) {
           const { id, name, price, quantity } = detail
 
-          //console.log(id, name, price, quantity)
+          console.log(id, name, price, quantity)
 
           const dprice = parseFloat(price)
           const dquantity = parseFloat(quantity)
