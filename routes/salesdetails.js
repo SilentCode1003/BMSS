@@ -297,6 +297,7 @@ router.post('/save', verifyJWT, (req, res) => {
                 [productname],
               )
               let productResult = await CheckExist(select_product)
+              console.log(productResult)
               const { package_productid } = productResult[0]
               console.log(package_productid);
 
