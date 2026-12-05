@@ -196,6 +196,7 @@ router.post('/save', verifyJWT, (req, res) => {
       discountdetail,
     } = req.body
     const status = paymenttype !== "DEPOSITSLIP" ? dictionary.GetValue(dictionary.SLD()) : dictionary.GetValue(dictionary.PND())
+    console.log(req.body)
 
     let loglevel = dictionary.INF()
     let source = dictionary.SALES()
