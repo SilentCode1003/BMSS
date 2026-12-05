@@ -196,6 +196,7 @@ router.post('/save', verifyJWT, (req, res) => {
       discountdetail,
     } = req.body
     const status = paymenttype !== "DEPOSITSLIP" ? dictionary.GetValue(dictionary.SLD()) : dictionary.GetValue(dictionary.PND())
+    console.log(req.body)
 
     let loglevel = dictionary.INF()
     let source = dictionary.SALES()
@@ -249,7 +250,7 @@ router.post('/save', verifyJWT, (req, res) => {
             [name, id],
           )
           const product_details = await CheckExist(product_sql)
-           const productid = product_details[0].productid
+          const productid = product_details[0].productid
 
           queries.push({
             sql: `INSERT INTO sales_item(si_detail_id, si_date,si_item,si_price,si_quantity,si_total) VALUES (?,?,?,?,?,?)`,
