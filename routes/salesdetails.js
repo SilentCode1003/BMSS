@@ -285,7 +285,7 @@ router.post('/save', verifyJWT, (req, res) => {
             for (var package of package_details) {
               //console.log(package)
               const { productname, branchid, price, quantity } = package
-              //console.log(productname, branchid, price, quantity)
+              console.log(productname, branchid, price, quantity)
               let package_total = parseFloat(price) * parseFloat(quantity)
 
               if (productname.includes('Srv')) {
