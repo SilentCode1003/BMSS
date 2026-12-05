@@ -50,6 +50,9 @@ const Po = {
       "isblutooth",
       "isprinter",
       "iscashdrawer",
+      "usb",
+      "isintegrated",
+      "mac_address",
       "issync"
     ],
   selectColumns: [
@@ -62,6 +65,9 @@ const Po = {
       "pc_isblutooth",
       "pc_isprinter",
       "pc_iscashdrawer",
+      "pc_usb",
+      "pc_isintegrated",
+      "pc_mac_address",
       "pc_issync"
     ],
   selectOptionColumns: {
@@ -74,6 +80,9 @@ const Po = {
     isblutooth: "pc_isblutooth",
     isprinter: "pc_isprinter",
     iscashdrawer: "pc_iscashdrawer",
+    usb: "pc_usb",
+    isintegrated: "pc_isintegrated",
+    mac_address: "pc_mac_address",
     issync: "pc_issync"
   },
   updateOptionColumns: {
@@ -86,6 +95,9 @@ const Po = {
     isblutooth: "isblutooth",
     isprinter: "isprinter",
     iscashdrawer: "iscashdrawer",
+    usb: "usb",
+    isintegrated: "isintegrated",
+    mac_address: "mac_address",
     issync: "issync"
   },
   selectDateFormatColumns: {

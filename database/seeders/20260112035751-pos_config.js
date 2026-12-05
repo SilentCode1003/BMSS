@@ -24,6 +24,9 @@ module.exports = {
         pc_isprinter: 0,
         pc_iscashdrawer: 0,
         pc_issync: 0,
+        pc_isintegrated: 0,
+        pc_usb: 0,
+        pc_mac_address: '00:00:00:00:00:00',
       },
     ])
   },

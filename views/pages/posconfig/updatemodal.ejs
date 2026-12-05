@@ -1,12 +1,6 @@
 <!-- Modal -->
-<div
-  class="modal fade"
-  id="editModal"
-  tabindex="-1"
-  role="dialog"
-  aria-labelledby="exampleModalLabel"
-  aria-hidden="true"
->
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header custom-bg">
@@ -27,16 +21,8 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="basic-addon2">ID</span>
                   </div>
-                  <input
-                    autocomplete="off"
-                    id="idmodal"
-                    name="idmodal"
-                    type="text"
-                    class="form-control"
-                    aria-label="idmodal"
-                    aria-describedby="basic-addon1"
-                    disabled
-                  />
+                  <input autocomplete="off" id="idmodal" name="idmodal" type="text" class="form-control"
+                    aria-label="idmodal" aria-describedby="basic-addon1" disabled />
                 </div>
               </div>
 
@@ -45,16 +31,8 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="basic-addon2">POS</span>
                   </div>
-                  <input
-                    autocomplete="off"
-                    id="posmodal"
-                    name="posmodal"
-                    type="text"
-                    class="form-control"
-                    placeholder="Select/Input POS"
-                    aria-label="posmodal"
-                    aria-describedby="basic-addon1"
-                  />
+                  <input autocomplete="off" id="posmodal" name="posmodal" type="text" class="form-control"
+                    placeholder="Select/Input POS" aria-label="posmodal" aria-describedby="basic-addon1" />
                   <input autocomplete="off" type="hidden" id="posmodalID" name="posmodalID" />
                 </div>
                 <div class="custom-dropdown cdw-tableoption" id="posmodalDropdown"></div>
@@ -66,77 +44,55 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="basic-addon2">POS Printer IP</span>
                   </div>
-                  <input
-                    autocomplete="off"
-                    id="posprinteripmodal"
-                    name="posprinteripmodal"
-                    type="text"
-                    class="form-control"
-                    placeholder="e.g 192.168.1.100"
-                    aria-label="posprinteripmodal"
-                    aria-describedby="basic-addon1"
-                    oninput="IPAddressOnly(this, 'posprinteripmodal')"
-                  />
+                  <input autocomplete="off" id="posprinteripmodal" name="posprinteripmodal" type="text"
+                    class="form-control" placeholder="e.g 192.168.1.100" aria-label="posprinteripmodal"
+                    aria-describedby="basic-addon1" oninput="IPAddressOnly(this, 'posprinteripmodal')" />
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="input-group">
                   <div class="input-group-prepend">
-                    <span class="input-group-text" id="basic-addon2"
-                      >Production/Kitchen Printer IP</span
-                    >
+                    <span class="input-group-text" id="basic-addon2">Production/Kitchen Printer IP</span>
                   </div>
-                  <input
-                    autocomplete="off"
-                    id="productionprinteripmodal"
-                    name="productionprinteripmodal"
-                    type="text"
-                    class="form-control"
-                    placeholder="e.g 192.168.1.100"
-                    aria-label="productionprinteripmodal"
-                    aria-describedby="basic-addon1"
-                    oninput="IPAddressOnly(this, 'productionprinteripmodal')"
-                  />
+                  <input autocomplete="off" id="productionprinteripmodal" name="productionprinteripmodal" type="text"
+                    class="form-control" placeholder="e.g 192.168.1.100" aria-label="productionprinteripmodal"
+                    aria-describedby="basic-addon1" oninput="IPAddressOnly(this, 'productionprinteripmodal')" />
                 </div>
               </div>
             </div>
 
             <div class="row mb-2">
-              <div class="col-md-6 mmb">
+              <div class="col-md-4">
                 <div class="input-group">
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="basic-addon2">Printer Name</span>
                   </div>
-                  <input
-                    autocomplete="off"
-                    id="printernamemodal"
-                    name="printernamemodal"
-                    type="text"
-                    class="form-control"
-                    placeholder="Enter Printer Name"
-                    aria-label="printernamemodal"
-                    aria-describedby="basic-addon1"
-                  />
+                  <input autocomplete="off" id="printernamemodal" name="printernamemodal" type="text"
+                    class="form-control" placeholder="Enter Printer Name" aria-label="printernamemodal"
+                    aria-describedby="basic-addon1" />
                 </div>
               </div>
-              <div class="col-md-6">
+              <div class="col-md-4">
                 <div class="input-group">
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="basic-addon2">Paper Size</span>
                   </div>
-                  <input
-                    autocomplete="off"
-                    id="papersizemodal"
-                    name="papersizemodal"
-                    type="text"
-                    class="form-control"
-                    placeholder="Enter Denomination Description"
-                    aria-label="papersizemodal"
-                    aria-describedby="basic-addon1"
-                  />
+                  <input autocomplete="off" id="papersizemodal" name="papersizemodal" type="text" class="form-control"
+                    placeholder="Enter Denomination Description" aria-label="papersizemodal"
+                    aria-describedby="basic-addon1" />
                   <input autocomplete="off" type="hidden" id="papersizemodalID" name="papersizemodalID" />
                 </div>
                 <div class="custom-dropdown cdw-tableoption" id="papersizemodalDropdown"></div>
+              </div>
+              <div class="col-md-4">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text" id="basic-addon2">MAC ADDRESS</span>
+                  </div>
+                  <input autocomplete="off" id="macaddressmodal" name="macaddressmodal" type="text"
+                    class="form-control" placeholder="Enter MAC Address" aria-label="macaddressmodal"
+                    aria-describedby="basic-addon1" />
+                </div>
               </div>
             </div>
 
@@ -146,15 +102,8 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="basic-addon2">Enable Printer</span>
                   </div>
-                  <input
-                    autocomplete="off"
-                    id="isprintermodal"
-                    name="isprintermodal"
-                    type="checkbox"
-                    class="form-control"
-                    aria-label="isprintermodal"
-                    aria-describedby="basic-addon1"
-                  />
+                  <input autocomplete="off" id="isprintermodal" name="isprintermodal" type="checkbox"
+                    class="form-control" aria-label="isprintermodal" aria-describedby="basic-addon1" />
                 </div>
               </div>
 
@@ -163,15 +112,8 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="basic-addon2">Enable Cashdrawer</span>
                   </div>
-                  <input
-                    autocomplete="off"
-                    id="iscashdrawermodal"
-                    name="iscashdrawermodal"
-                    type="checkbox"
-                    class="form-control"
-                    aria-label="iscashdrawermodal"
-                    aria-describedby="basic-addon1"
-                  />
+                  <input autocomplete="off" id="iscashdrawermodal" name="iscashdrawermodal" type="checkbox"
+                    class="form-control" aria-label="iscashdrawermodal" aria-describedby="basic-addon1" />
                 </div>
               </div>
 
@@ -180,33 +122,46 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="basic-addon2">Enable Bluetooth</span>
                   </div>
-                  <input
-                    autocomplete="off"
-                    id="isblutoothmodal"
-                    name="isblutoothmodal"
-                    type="checkbox"
-                    class="form-control"
-                    aria-label="isblutoothmodal"
-                    aria-describedby="basic-addon1"
-                  />
+                  <input autocomplete="off" id="isblutoothmodal" name="isblutoothmodal" type="checkbox"
+                    class="form-control" aria-label="isblutoothmodal" aria-describedby="basic-addon1" />
+                </div>
+              </div>
+
+            </div>
+
+            <div class="row mb-2">
+              <div class="col-md-4">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text" id="basic-addon4">Enable Integrated</span>
+                  </div>
+                  <input autocomplete="off" id="isintegratedmodal" name="isintegratedmodal" type="checkbox"
+                    class="form-control" aria-label="isintegratedmodal" aria-describedby="basic-addon1" />
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text" id="basic-addon2">Enable USB</span>
+                  </div>
+                  <input autocomplete="off" id="isusbmodal" name="isusbmodal" type="checkbox" class="form-control"
+                    aria-label="isusbmodal" aria-describedby="basic-addon1" />
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
       <div class="modal-footer">
         <button type="button" id="closeBtn" class="btn btn-outline-inventory" data-dismiss="modal">
           Close
         </button>
         <button type="button" id="updateBtn" class="btn btn-outline-inventory">
           <span id="btn-label-modal">Update</span>
-          <span
-            id="btnSpinner-modal"
-            class="spinner-border spinner-border-sm d-none"
-            role="status"
-            aria-hidden="true"
-          ></span>
+          <span id="btnSpinner-modal" class="spinner-border spinner-border-sm d-none" role="status"
+            aria-hidden="true"></span>
         </button>
       </div>
     </div>

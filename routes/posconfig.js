@@ -70,6 +70,9 @@ router.post('/save', (req, res) => {
         isblutooth,
         isprinter,
         iscashdrawer,
+        isintegrated,
+        isusb,
+        macaddress
       } = req.body
 
       let check_sql = SelectStatementCondition(
@@ -102,6 +105,9 @@ router.post('/save', (req, res) => {
           isblutooth == 'true' ? 1 : 0,
           isprinter == 'true' ? 1 : 0,
           iscashdrawer == 'true' ? 1 : 0,
+          isintegrated == 'true' ? 1 : 0,
+          isusb == 'true' ? 1 : 0,
+          macaddress,
           issync,
         ],
       ]
@@ -159,6 +165,9 @@ router.put('/update', function (req, res) {
         isblutooth,
         isprinter,
         iscashdrawer,
+        isintegrated,
+        isusb,
+        macaddress
       } = req.body
 
       console.log(
@@ -170,7 +179,9 @@ router.put('/update', function (req, res) {
         papersize,
         isblutooth,
         isprinter,
-        iscashdrawer
+        iscashdrawer,
+        isintegrated,
+        isusb
       )
 
       let update_sql = UpdateStatementNoPrefix(
@@ -185,6 +196,9 @@ router.put('/update', function (req, res) {
           BMSS.pos_config.selectOptionsColumns.isprinter,
           BMSS.pos_config.selectOptionsColumns.iscashdrawer,
           BMSS.pos_config.selectOptionsColumns.issync,
+          BMSS.pos_config.selectOptionsColumns.isintegrated,
+          BMSS.pos_config.selectOptionsColumns.isusb,
+          BMSS.pos_config.selectOptionsColumns.mac_address,
         ],
         [BMSS.pos_config.selectOptionsColumns.id]
       )
@@ -200,7 +214,8 @@ router.put('/update', function (req, res) {
         isblutooth == 'true' ? 1 : 0,
         isprinter == 'true' ? 1 : 0,
         iscashdrawer == 'true' ? 1 : 0,
-        0,
+        isintegrated == 'true' ? 1 : 0,
+        isusb == 'true' ? 1 : 0,
         id,
       ]
 

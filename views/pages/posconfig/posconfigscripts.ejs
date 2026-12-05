@@ -21,9 +21,12 @@
     let isblutooth = ''
     let isprinter = ''
     let iscashdrawer = ''
+    let isintegrated = ''
+    let isusb = ''
+    let macaddress = ''
     let id = ''
 
-    TableLoader('#pos-config-dataTable', 12, 11)
+    TableLoader('#pos-config-dataTable', 12, 14)
 
     LoadTable()
     LoadList()
@@ -48,6 +51,9 @@
       isblutooth = dataRow[6]
       isprinter = dataRow[7]
       iscashdrawer = dataRow[8]
+      isintegrated = dataRow[9]
+      isusb = dataRow[10]
+      macaddress = dataRow[11]
     })
 
     function LoadTable() {
@@ -65,6 +71,9 @@
       let isblutooth = $('#isblutooth').is(':checked')
       let isprinter = $('#isprinter').is(':checked')
       let iscashdrawer = $('#iscashdrawer').is(':checked')
+      let isintegrated = $('#isintegrated').is(':checked')
+      let isusb = $('#isusb').is(':checked')
+      let macaddress = $('#macaddress').val()
 
       var $btnIcon = $(this).find('#btnIcon')
       var $btnSpinner = $(this).find('#btnSpinner')
@@ -94,7 +103,10 @@
         papersize,
         isblutooth,
         isprinter,
-        iscashdrawer
+        iscashdrawer,
+        isintegrated,
+        isusb,
+        macaddress
       )
 
       if (message != '') {
@@ -114,6 +126,9 @@
             isblutooth: isblutooth,
             isprinter: isprinter,
             iscashdrawer: iscashdrawer,
+            isintegrated: isintegrated,
+            isusb: isusb,
+            macaddress: macaddress,
           },
           function (result) {
             if (result.message == 'success') {
@@ -141,6 +156,9 @@
       $('#isblutoothmodal').prop('checked', isblutooth == 1 ? true : false)
       $('#isprintermodal').prop('checked', isprinter == 1 ? true : false)
       $('#iscashdrawermodal').prop('checked', iscashdrawer == 1 ? true : false)
+      $('#isintegratedmodal').prop('checked', isintegrated == 1 ? true : false)
+      $('#isusbmodal').prop('checked', isusb == 1 ? true : false)
+      $('#macaddressmodal').val(macaddress)
     })
 
     $(document).on('click', '#updateBtn', function () {
@@ -152,6 +170,9 @@
       let isblutooth = $('#isblutoothmodal').is(':checked')
       let isprinter = $('#isprintermodal').is(':checked')
       let iscashdrawer = $('#iscashdrawermodal').is(':checked')
+      let isintegrated = $('#isintegratedmodal').is(':checked')
+      let isusb = $('#isusbmodal').is(':checked')
+      let macaddress = $('#macaddressmodal').val()
 
       var $btnIcon = $(this).find('#btnIcon')
       var $btnSpinner = $(this).find('#btnSpinner')
@@ -181,7 +202,10 @@
         papersize,
         isblutooth,
         isprinter,
-        iscashdrawer
+        iscashdrawer,
+        isintegrated,
+        isusb,
+        macaddress
       )
 
       if (message != '') {
@@ -202,6 +226,9 @@
             isblutooth: isblutooth,
             isprinter: isprinter,
             iscashdrawer: iscashdrawer,
+            isintegrated: isintegrated,
+            isusb: isusb,
+            macaddress: macaddress,
           },
           function (result) {
             if (result.message == 'success') {
@@ -338,6 +365,21 @@
             $('<td>', {
               text: item.iscashdrawer,
               'data-label': 'Is Cashdrawer',
+              class: 'custom-mobile-align',
+            }),
+            $('<td>', {
+              text: item.isintegrated,
+              'data-label': 'Is Integrated',
+              class: 'custom-mobile-align',
+            }),
+            $('<td>', {
+              text: item.isusb,
+              'data-label': 'Is USB',
+              class: 'custom-mobile-align',
+            }),
+            $('<td>', {
+              text: item.mac_address,
+              'data-label': 'MAC Address',
               class: 'custom-mobile-align',
             }),
             $('<td>', {

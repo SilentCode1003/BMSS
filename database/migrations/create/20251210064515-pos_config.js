@@ -44,6 +44,18 @@ module.exports = {
           type: Sequelize.TINYINT,
           allowNull: false,
         },
+        pc_usb: {
+          type: Sequelize.TINYINT,
+          allowNull: false,
+        },
+        pc_isintegrated: {
+          type: Sequelize.TINYINT,
+          allowNull: false,
+        },
+        pc_mac_address: {
+          type: Sequelize.STRING(300),
+          allowNull: false,
+        },
         pc_issync: {
           type: Sequelize.TINYINT,
           allowNull: false,

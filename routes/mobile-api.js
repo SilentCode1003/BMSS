@@ -3369,6 +3369,9 @@ router.post('/getposconfig', (req, res) => {
           BMSS.pos_config.selectOptionsColumns.isblutooth,
           BMSS.pos_config.selectOptionsColumns.isprinter,
           BMSS.pos_config.selectOptionsColumns.iscashdrawer,
+          BMSS.pos_config.selectOptionsColumns.isintegrated,
+          BMSS.pos_config.selectOptionsColumns.isusb,
+          BMSS.pos_config.selectOptionsColumns.mac_address
         ],
         [BMSS.pos_config.selectOptionsColumns.pos_id],
       )
@@ -3386,6 +3389,9 @@ router.post('/getposconfig', (req, res) => {
           isblutooth,
           isprinter,
           iscashdrawer,
+          isintegrated,
+          isusb,
+          mac_address
         } = data[0]
 
         let pos_printer_config = [
@@ -3397,6 +3403,9 @@ router.post('/getposconfig', (req, res) => {
             isbluetooth: isblutooth == 1 ? true : false,
             isenable: isprinter == 1 ? true : false,
             iscashdrawer: iscashdrawer == 1 ? true : false,
+            isintegrated: isintegrated == 1 ? true : false,
+            isusb: isusb == 1 ? true : false,
+            macaddress: mac_address
           },
         ]
 
