@@ -50,7 +50,7 @@ const Po = {
       "isblutooth",
       "isprinter",
       "iscashdrawer",
-      "usb",
+      "isusb",
       "isintegrated",
       "mac_address",
       "issync"
@@ -65,7 +65,7 @@ const Po = {
       "pc_isblutooth",
       "pc_isprinter",
       "pc_iscashdrawer",
-      "pc_usb",
+      "pc_isusb",
       "pc_isintegrated",
       "pc_mac_address",
       "pc_issync"
@@ -80,7 +80,7 @@ const Po = {
     isblutooth: "pc_isblutooth",
     isprinter: "pc_isprinter",
     iscashdrawer: "pc_iscashdrawer",
-    usb: "pc_usb",
+    isusb: "pc_isusb",
     isintegrated: "pc_isintegrated",
     mac_address: "pc_mac_address",
     issync: "pc_issync"
@@ -95,7 +95,7 @@ const Po = {
     isblutooth: "isblutooth",
     isprinter: "isprinter",
     iscashdrawer: "iscashdrawer",
-    usb: "usb",
+    isusb: "isusb",
     isintegrated: "isintegrated",
     mac_address: "mac_address",
     issync: "issync"

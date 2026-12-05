@@ -44,7 +44,7 @@ module.exports = {
           type: Sequelize.TINYINT,
           allowNull: false,
         },
-        pc_usb: {
+        pc_isusb: {
           type: Sequelize.TINYINT,
           allowNull: false,
         },
