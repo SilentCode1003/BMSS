@@ -283,7 +283,7 @@ router.post('/save', verifyJWT, (req, res) => {
             let package_details = JSON.parse(packages[0].details)
 
             for (var package of package_details) {
-              //console.log(package)
+              console.log(package)
               const { productname, branchid, price, quantity } = package
               console.log(productname, branchid, price, quantity)
               let package_total = parseFloat(price) * parseFloat(quantity)
