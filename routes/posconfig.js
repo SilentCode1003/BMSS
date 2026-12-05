@@ -181,7 +181,8 @@ router.put('/update', function (req, res) {
         isprinter,
         iscashdrawer,
         isintegrated,
-        isusb
+        isusb,
+        macaddress
       )
 
       let update_sql = UpdateStatementNoPrefix(
@@ -195,7 +196,6 @@ router.put('/update', function (req, res) {
           BMSS.pos_config.selectOptionsColumns.isblutooth,
           BMSS.pos_config.selectOptionsColumns.isprinter,
           BMSS.pos_config.selectOptionsColumns.iscashdrawer,
-          BMSS.pos_config.selectOptionsColumns.issync,
           BMSS.pos_config.selectOptionsColumns.isintegrated,
           BMSS.pos_config.selectOptionsColumns.isusb,
           BMSS.pos_config.selectOptionsColumns.mac_address,
@@ -216,6 +216,7 @@ router.put('/update', function (req, res) {
         iscashdrawer == 'true' ? 1 : 0,
         isintegrated == 'true' ? 1 : 0,
         isusb == 'true' ? 1 : 0,
+        macaddress,
         id,
       ]
 
