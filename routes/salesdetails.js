@@ -277,7 +277,12 @@ router.post('/save', verifyJWT, (req, res) => {
           }
 
           if (name.includes('Pckg')) {
-            let select_package = SelectStatement(`SELECT * FROM package where p_id = ?`, [id])
+            let package_id = id;
+            if (id.includes('spkg-')) {
+              package_id = id.split('-')[2]
+            }
+            
+            let select_package = SelectStatement(`SELECT * FROM package where p_id = ?`, [package_id])
             let packageResult = await CheckExist(select_package)
             let packages = DataModeling(packageResult, 'p_')
 
