@@ -129,7 +129,7 @@ router.put('/edit', (req, res) => {
 
     let data = []
     let columns = []
-    let arguments = []
+    let args = []
 
     if (name) {
       data.push(name)
@@ -143,10 +143,10 @@ router.put('/edit', (req, res) => {
 
     if (id) {
       data.push(id)
-      arguments.push('id')
+      args.push('id')
     }
 
-    let updateStatement = helper.UpdateStatement('package', 'p', columns, arguments)
+    let updateStatement = helper.UpdateStatement('package', 'p', columns, args)
 
     let checkStatement = helper.SelectStatement(`select * from package where p_name = ?`, [name])
 

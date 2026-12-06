@@ -344,7 +344,7 @@ router.get(
           select_product_sql += ` and mp_description = ?`
         }
 
-        select_product_sql += ` GROUP BY si_item ORDER BY mp_description`
+        select_product_sql += ` GROUP BY si_item,st_branch,mb_branchname,mp_category,mc_categoryname,mp_description ORDER BY mp_description`
 
         let select_sql = SelectStatement(select_product_sql, select_data)
 
